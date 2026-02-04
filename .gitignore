@@ -1,0 +1,17 @@
+# Node
+node_modules/
+
+# Laravel
+padel-api/vendor/
+padel-api/node_modules/
+padel-api/.env
+padel-api/.env.*
+padel-api/storage/*.key
+padel-api/storage/logs/
+padel-api/storage/framework/
+padel-api/bootstrap/cache/
+padel-api/database/*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db

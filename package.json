@@ -1,0 +1,15 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "Aquest workspace conté dos projectes:",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"cd padel-api && php artisan serve --host=localhost --port=8000 --quiet\" \"npm run dev --prefix contact-app\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

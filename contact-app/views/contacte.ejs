@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacte</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #0b1222;
+      --accent: #22c55e;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 10%, #1f2937 0%, #0f172a 50%, #0b1020 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+    .card {
+      width: min(720px, 100%);
+      background: color-mix(in oklab, var(--card), transparent 10%);
+      border: 1px solid #1f2937;
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    p { margin: 0 0 1.5rem; color: var(--muted); }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.4rem;
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+      background: #0b1222;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    .error { color: var(--danger); font-size: 0.85rem; margin-top: 0.35rem; }
+    button {
+      margin-top: 1.5rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+      background: #0f1b2f;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    .top-actions { margin-bottom: 1.2rem; }
+    .top-actions a { color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-actions"><a href="/">← Tornar</a></div>
+    <h1>Formulari de contacte</h1>
+    <p>Envia’ns la teva consulta i et respondrem al més aviat possible.</p>
+    <form method="POST" action="/contacte">
+    <label>Nom
+      <input type="text" name="nom" value="<%= values.nom || '' %>" />
+      <% if (errors.nom) { %><div class="error"><%= errors.nom %></div><% } %>
+    </label>
+
+    <label>Cognoms
+      <input type="text" name="cognoms" value="<%= values.cognoms || '' %>" />
+      <% if (errors.cognoms) { %><div class="error"><%= errors.cognoms %></div><% } %>
+    </label>
+
+    <label>Telèfon
+      <input type="text" name="telefon" value="<%= values.telefon || '' %>" />
+      <% if (errors.telefon) { %><div class="error"><%= errors.telefon %></div><% } %>
+    </label>
+
+    <label>Descripció de la consulta
+      <textarea name="descripcio" rows="5"><%= values.descripcio || '' %></textarea>
+      <% if (errors.descripcio) { %><div class="error"><%= errors.descripcio %></div><% } %>
+    </label>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+</body>
+</html>
