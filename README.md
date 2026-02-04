@@ -49,8 +49,10 @@ No s’ha implementat autenticació. En Laravel, una opció recomanada és **San
 
 ### Executar
 1. Executar a /API:
-   - `npm run dev`
-2. Obrir:
+   - `npm install`
+2. Arrancar-
+   - `npm start`
+3. Obrir:
    - `http://localhost:3000`
 
 ### Validacions
